@@ -1,6 +1,17 @@
+"use client";
+
 import AdminHeader from "@/components/AdminHeader";
 import React from "react";
 import Image from "next/image";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  ResponsiveContainer,
+} from "recharts";
 
 const Page = () => {
   type Dash = {
@@ -104,6 +115,39 @@ const Page = () => {
       type: "active",
     },
   ];
+  type chart = {
+    time: string;
+    temperature: string;
+  };
+  const charts: chart[] = [
+    {
+      time:"00:00",
+      temperature:"30"
+    },
+    {
+      time:"04:00",
+      temperature:"40"
+    },
+    {
+      time:"08:00",
+      temperature:"50"
+    },
+    { 
+      time:"12:00",
+      temperature:"60"
+
+    },
+    {
+      time:"16:00",
+      temperature:"70"
+    }
+
+
+  ];
+    const formattedData = charts.map((item) => ({
+    ...item,
+    temperature: Number(item.temperature),
+  }));
 
   return (
     <>
@@ -175,7 +219,27 @@ const Page = () => {
         ))}
       </div>
       <div className="grid grid-cols-[80fr_20fr] gap-9">
-        <div className=" w-full h-110 ml-5 shadow-2xl rounded-2xl"></div>
+        < div className=" w-full h-110 ml-5 shadow-2xl rounded-2xl">
+          
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={formattedData}>
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis dataKey="time" />
+          <YAxis />
+          <Tooltip />
+          <Line
+            type="monotone"
+            dataKey="temperature"
+            stroke="#06b6d4`"
+            strokeWidth={2}
+            dot={{ r: 4 }}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    
+
+
+        </div>
 
         <div className="w-full">
           <label className="gap-2 text-sm flex items-center mb-1">
@@ -269,38 +333,37 @@ const Page = () => {
           <h1 className="font-bold pb-2">Ongoing Hatch Cycles</h1>
           <p className="text-gray-500 text-xs">Barch #75</p>
           <div className="flex justify-between">
-
-                  <label>
-                    <Image
+            <label>
+              <Image
                 src={"/img/LOGOEGG.png"}
                 alt={"logoeggs"}
                 width={17}
                 height={17}
                 className="inline-block"
-              /> <p className="text-gray-500 text-xs mb-2">Total Eggs:300</p>
-                    </label>
-                    <label>
-                    <Image
+              />{" "}
+              <p className="text-gray-500 text-xs mb-2">Total Eggs:300</p>
+            </label>
+            <label>
+              <Image
                 src={"/img/chicken.png"}
                 alt={"logoeggs"}
                 width={17}
                 height={17}
                 className="inline-block"
-              /> <p className="text-gray-500 text-xs mb-2">Projected Chicks:280</p>
-                    </label>
-                    <label>
-                    <Image
+              />{" "}
+              <p className="text-gray-500 text-xs mb-2">Projected Chicks:280</p>
+            </label>
+            <label>
+              <Image
                 src={"/img/calendar.png"}
                 alt={"logoeggs"}
                 width={17}
                 height={17}
                 className="inline-block"
-              /> <p className="text-gray-500 text-xs mb-2">Day:13</p>
-                    </label>
+              />{" "}
+              <p className="text-gray-500 text-xs mb-2">Day:13</p>
+            </label>
           </div>
-          
-
-
         </div>
       </div>
     </>

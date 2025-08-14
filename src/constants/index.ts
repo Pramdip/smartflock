@@ -4,6 +4,12 @@ export const pageInfo: Record<string, { title: string; description: string }> =
       title: "Dashboard",
       description: "Overview of your poultry operations",
     },
+    
+    "admin/flock-management": {
+      title:"Flock Management",
+      description:" Track the status, production, and performance of your poultry flock",
+
+    },
     "/admin/user-configuration": {
       title: "User Configuration",
       description: "Manage user accounts and permissions",
@@ -64,4 +70,6 @@ export const pageInfo: Record<string, { title: string; description: string }> =
       title: "Settings",
       description: "Adjust system preferences and configurations",
     },
+
+    
   };

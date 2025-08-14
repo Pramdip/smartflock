@@ -16,6 +16,7 @@ import {
   FaWindowMaximize,
 } from "react-icons/fa";
 import { FaEgg, FaFileLines } from "react-icons/fa6";
+import { FaFeather } from "react-icons/fa";
 import { GiMechanicGarage } from "react-icons/gi";
 import { BiTransfer } from "react-icons/bi";
 import { GrClose, GrPowerCycle } from "react-icons/gr";
@@ -29,6 +30,11 @@ const AdminSideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const SidebarData: SideBarDataProps[] = [
     { icon: <GoGraph />, href: "/admin/dashboard", title: "Dashboard" },
+    {
+      icon:<FaFeather />,
+      href:"/admin/flock-management",
+      title:"Flock Management",
+    },
     {
       icon: <MdGroups />,
       href: "/admin/user-configuration",

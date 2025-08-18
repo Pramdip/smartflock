@@ -106,7 +106,7 @@ const Page = () => {
     {
       img: "",
       half: "",
-      total: "12",
+      total: "410/N",
       info: "Current Inclubated Eggs",
       activeone: "Some Label",
       activetwo: "Another Label",
@@ -253,7 +253,7 @@ type Chart = {
   tickFormatter={(value) => value}
   allowDecimals={false}
   label={{
-    value: "Temperature (°F)",
+    value: "Temperature Humidity (°F)",
     angle: -90,
     position: "insideCenter",
     dx: -30, // pushes the label away from the axis horizontally
@@ -272,7 +272,7 @@ type Chart = {
       stroke="green"
       strokeWidth={2}
       dot={{ r: 4, fill: "green" }}
-      name="Green Line"
+      name="Temperature"
     />
 
     {/* Cyan line */}
@@ -282,6 +282,7 @@ type Chart = {
       stroke="#06b6d4"
       strokeWidth={2}
       dot={{ r: 4, fill: "#06b6d4" }}
+      name="Humidity"
     />
 
     {/* Solid black horizontal reference lines */}

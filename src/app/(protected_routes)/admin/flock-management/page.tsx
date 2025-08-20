@@ -97,7 +97,7 @@ const UserConfiguration = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-2 p-7 items-stretch">
+    <div className="grid grid-cols-1 gap-2 p-7 items-stretch font-bold">
       {/* Step Header */}
       <p className="text-sm text-gray-500">{currentStep.meta.step}</p>
       <h1 className="text-xl">{currentStep.meta.header}</h1>

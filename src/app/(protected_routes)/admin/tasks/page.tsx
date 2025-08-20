@@ -143,7 +143,7 @@ const TasksPage = () => {
                   className="font-semibold text-xl md:text-2xl"
                   style={{ color: data.color }}
                 >
-                  {data.totaltask}
+                  {cardlist.length}
                 </h1>
               </div>
               <div

@@ -1,10 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaCalculator } from "react-icons/fa";
 import { FaRegEdit } from "react-icons/fa";
 import { useForm, SubmitHandler } from "react-hook-form";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
-type Setup = {
+type Setup = {  
   name: string;
   placeholder: string;
 };
@@ -36,22 +38,28 @@ const Setups:Setup[]= [
 
 
 const Incubatorconfiguration = () => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<Record<string, string>>();
+    const {
+      register,
+      handleSubmit,
+      formState: { errors },
+    } = useForm<Record<string, string>>();
+
+     // ✅ New state to track selected stage
+  const [selectedStage, setSelectedStage] = useState("");
+
+  const [submittedData, setsubmittedData] = useState<Record<string, string>>({});
 
   const onSubmit: SubmitHandler<Record<string,string>> = (data) => {
-    console.log(data);
+    console.log(data);       // Logs data in console
+    setsubmittedData(data);  // Save data to state
   };
-
-  // ✅ New state to track selected stage
-  const [selectedStage, setSelectedStage] = useState("");
+  useEffect(() => {
+      AOS.init({ duration: 1000 });
+    }, []);
 
   return (
     <>
-      <div className="m-7 font-bold">
+      <div className="m-7 font-bold" data-aos="fade-up">
         <div>
           <h1 className="text-xl mb-2">Select Inclubator</h1>
           <select

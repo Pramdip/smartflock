@@ -7,6 +7,8 @@ import CountUp from "react-countup";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import {
+  BarChart,
+  Bar,
   PieChart,
   Pie,
   Cell,
@@ -195,7 +197,7 @@ const Page = () => {
                         : ""
                     } `}
                   >
-                    <p className="text-lg">
+                    <p className="text-lg font-bold">
                       {data.half && data.half.startsWith("+") ? "+" : ""}
                       <CountUp
                         end={parseFloat(data.half.replace("+", ""))} // Remove '+' for animation
@@ -212,6 +214,8 @@ const Page = () => {
                   <CountUp
                     end={parseFloat(data.total)} // animate only the numeric part
                     duration={2.5}
+                    className="font-bold"
+                    style={{fontWeight:"bold"}}
                   />
                   {typeof data.total === "string" && /%/.test(data.total)
                     ? "%"
@@ -335,7 +339,7 @@ const Page = () => {
       {/* Chart + Right Column */}
       <div className="grid grid-cols-1 lg:grid-cols-[80fr_20fr] gap-6 px-4">
         {/* Chart */}
-        <div className="w-full shadow-xl rounded-2xl p-6 h-[400px]">
+        <div className="w-full shadow-xl rounded-2xl p-6 h-[430px]">
           <div className="flex flex-col md:flex-row justify-between mb-4">
             <h1 className="font-bold">Analytics Overview</h1>
             <div className="flex flex-row gap-3 flex-wrap">
@@ -350,7 +354,7 @@ const Page = () => {
             </div>
           </div>
 
-          <ResponsiveContainer width="100%" height="80%">
+          <ResponsiveContainer width="95%" height="90%">
             <LineChart
               data={charts}
               margin={{ top: 20, right: 30, left: 30, bottom: 30 }}
@@ -495,7 +499,20 @@ const Page = () => {
             </p>
             <p className="font-bold">5 days left</p>
           </div>
-          <div className="border-cyan-300 border-2 rounded-full my-2"></div>
+          <ResponsiveContainer width="100%" height={17} className=" rounded-full">
+            <BarChart
+              layout="vertical"
+              data={[{ name: "Progress", value75: 75, value25: 25 }]}
+              margin={{ top: 5, right: 5, left: 5, bottom: 5 }}
+            >
+              <XAxis type="number" domain={[0, 100]} hide />
+              <YAxis type="category" dataKey="name" hide />
+              <Tooltip formatter={(value) => `${value}%`} />
+              <Bar dataKey="value75" stackId="a" fill="#06B6D4" radius={[10, 0, 0, 10]} />
+              <Bar dataKey="value25" stackId="a" fill="#E5E7EB" radius={[0, 10, 10, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+
           <div className="flex justify-between mb-3">
             <p className="text-gray-500 text-xs">Progress: 75%</p>
             <p className="text-green-400 font-bold">On Track</p>

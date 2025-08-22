@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { FaTasks, FaClock, FaCalendar } from "react-icons/fa";
 import { BiLoaderCircle } from "react-icons/bi";
 import { TiTick } from "react-icons/ti";
@@ -9,6 +9,8 @@ import { useState } from "react";
 import { DiVim } from "react-icons/di";
 import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 type TaskType = {
   task: string;
@@ -127,9 +129,13 @@ const TasksPage = () => {
     setcardlist(cardlist.filter((_, i) => i !== index));
   };
 
+  useEffect(() => {
+        AOS.init({ duration: 1000 });
+      }, []);
+
   return (
     <>
-      <div className="p-2 md:p-4">
+      <div className="p-2 md:p-4" data-aos="fade-up">
         {/* Top stats cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-10">
           {tasks.map((data, index) => (

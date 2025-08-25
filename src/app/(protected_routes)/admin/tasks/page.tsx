@@ -11,6 +11,7 @@ import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { FaCalendarAlt } from "react-icons/fa";
 
 type TaskType = {
   task: string;

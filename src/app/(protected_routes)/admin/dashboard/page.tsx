@@ -174,7 +174,7 @@ const Page = () => {
   ];
 
   return (
-    <div className="w-full overflow-x-hidden font-bold " data-aos="fade-up">
+    <div className="w-full overflow-x-hidden " data-aos="fade-up">
       {/* Dashboard Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 p-4 lg:p-7">
         {dashboard.map((data, index) => (
